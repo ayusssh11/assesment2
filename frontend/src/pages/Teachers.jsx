@@ -17,28 +17,35 @@ export default function Teachers() {
   }, []);
 
   return (
-    <div>
-      <h3>Teachers DataTable</h3>
+    <div className="card">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2rem' }}>
+        <h2>Teacher Directory</h2>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--secondary)' }}>
+          {teachers.length} Professionals
+        </span>
+      </div>
       <table>
         <thead>
           <tr>
             <th>ID</th>
             <th>Name</th>
-            <th>Email</th>
-            <th>University</th>
+            <th>Email Address</th>
+            <th>Institution</th>
             <th>Gender</th>
-            <th>Year Joined</th>
+            <th>Tenure</th>
           </tr>
         </thead>
         <tbody>
           {teachers.map(t => (
             <tr key={t.id}>
-              <td>{t.id}</td>
-              <td>{t.first_name} {t.last_name}</td>
+              <td style={{ fontWeight: 600 }}>#{t.id}</td>
+              <td style={{ fontWeight: 500 }}>{t.first_name} {t.last_name}</td>
               <td>{t.email}</td>
               <td>{t.university_name}</td>
-              <td>{t.gender}</td>
-              <td>{t.year_joined}</td>
+              <td>
+                <span style={{ textTransform: 'capitalize' }}>{t.gender}</span>
+              </td>
+              <td style={{ color: 'var(--secondary)' }}>{t.year_joined}</td>
             </tr>
           ))}
         </tbody>

@@ -17,8 +17,13 @@ export default function Users() {
   }, []);
 
   return (
-    <div>
-      <h3>Users DataTable</h3>
+    <div className="card">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2rem' }}>
+        <h2>User Management</h2>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--secondary)' }}>
+          {users.length} Records Found
+        </span>
+      </div>
       <table>
         <thead>
           <tr>
@@ -26,17 +31,17 @@ export default function Users() {
             <th>First Name</th>
             <th>Last Name</th>
             <th>Email</th>
-            <th>Created At</th>
+            <th>Registration Date</th>
           </tr>
         </thead>
         <tbody>
           {users.map(u => (
             <tr key={u.id}>
-              <td>{u.id}</td>
+              <td style={{ fontWeight: 600 }}>#{u.id}</td>
               <td>{u.first_name}</td>
               <td>{u.last_name}</td>
               <td>{u.email}</td>
-              <td>{u.created_at}</td>
+              <td style={{ color: 'var(--secondary)' }}>{new Date(u.created_at).toLocaleDateString()}</td>
             </tr>
           ))}
         </tbody>

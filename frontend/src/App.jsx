@@ -15,25 +15,28 @@ function Navigation() {
     window.location.href = '/login';
   };
 
-  const isAuthenticated = !!localStorage.getItem('token');
-
   return (
-    <div className="nav">
-      {!isAuthenticated && <Link to="/login">Login</Link>}
-      {!isAuthenticated && <Link to="/register">Register</Link>}
-      {isAuthenticated && <Link to="/users">Users List</Link>}
-      {isAuthenticated && <Link to="/teachers">Teachers List</Link>}
-      {isAuthenticated && <button onClick={handleLogout} style={{marginLeft: 'auto'}}>Logout</button>}
-    </div>
+    <button onClick={handleLogout}>Logout</button>
   );
 }
 
 function App() {
+  const isAuthenticated = !!localStorage.getItem('token');
+  
   return (
     <Router>
       <div className="container">
-        <h2>Web Application Portal</h2>
-        <Navigation />
+        <div className="nav">
+          <div style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.05em', marginRight: '2rem' }}>
+            MONOLITH<span style={{ fontWeight: 300, opacity: 0.5 }}>.SYS</span>
+          </div>
+          {!isAuthenticated && <Link to="/login">Login</Link>}
+          {!isAuthenticated && <Link to="/register">Register</Link>}
+          {isAuthenticated && <Link to="/users">Users</Link>}
+          {isAuthenticated && <Link to="/teachers">Teachers</Link>}
+          {isAuthenticated && <Navigation />}
+        </div>
+        
         <Routes>
           <Route path="/" element={<Navigate to="/login" />} />
           <Route path="/register" element={<Register />} />

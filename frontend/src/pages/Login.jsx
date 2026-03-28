@@ -22,10 +22,30 @@ export default function Login() {
 
   return (
     <div className="auth-form">
-      <h3>Login</h3>
+      <h2>Login</h2>
       <form onSubmit={handleLogin}>
-        <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
+        <div className="form-group">
+          <label htmlFor="email">Email</label>
+          <input 
+            id="email"
+            type="email" 
+            placeholder="name@example.com" 
+            value={email} 
+            onChange={e => setEmail(e.target.value)} 
+            required 
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="password">Password</label>
+          <input 
+            id="password"
+            type="password" 
+            placeholder="••••••••" 
+            value={password} 
+            onChange={e => setPassword(e.target.value)} 
+            required 
+          />
+        </div>
         <button type="submit">Sign In</button>
       </form>
     </div>
